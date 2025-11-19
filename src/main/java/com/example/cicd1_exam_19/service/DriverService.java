@@ -1,6 +1,9 @@
 package com.example.cicd1_exam_19.service;
 
 
+import com.example.cicd1_exam_19.errorhandling.BookingNotFoundException;
+import com.example.cicd1_exam_19.errorhandling.DuplicateRegNumberException;
+import com.example.cicd1_exam_19.errorhandling.InvalidBookingException;
 import com.example.cicd1_exam_19.model.Drivers;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +25,8 @@ public class DriverService {
                 return Optional.of(D);
             }
         }
-        return Optional.empty();
+
+        throw new InvalidBookingException("invalid booking");
     }
 
 
@@ -30,7 +34,7 @@ public class DriverService {
 
         if(findByReg(D.getRegNum()).isPresent()){
 
-            throw new DuplicateException("User already exists");
+            throw new DuplicateRegNumberException("User already exists");
         }
 
         else {
@@ -52,7 +56,7 @@ public class DriverService {
             return Optional.of(update);
         }
         else{
-            throw new noDriverException("The Driver with Reg " + D.getRegNum() + " Does not exist");
+            throw new BookingNotFoundException("The Driver with Reg Does not exist");
         }
 
         }
