@@ -25,8 +25,8 @@ public class DriverController {
     @PostMapping("/bookings")
     public ResponseEntity<Drivers> bookings (@PathVariable @Valid Drivers D ){
 
-        Drivers created = service.create(D);
-        return ResponseEntity.ok();
+      //  Drivers created = service.create();
+       return ResponseEntity.notFound().build();
 
 
 
@@ -47,16 +47,16 @@ public class DriverController {
     }
 
     @PutMapping("/bookings/{RegNum}")
-    public ResponseEntity <Drivers> update (@PathVariable @Valid String Reg){
+    public ResponseEntity <Drivers> update (@PathVariable @Valid Drivers D){
 
-        Optional <Drivers> maybe = service.update(Reg);
+        Optional <Drivers> maybe = service.update(D);
 
         if(maybe.isPresent()){
 
             return ResponseEntity.ok(maybe.get());
         }
         else{
-            return ResponseEntity.notFound().build()
+            return ResponseEntity.notFound().build();
         }
     }
 
